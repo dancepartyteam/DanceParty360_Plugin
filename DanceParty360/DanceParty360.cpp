@@ -34,6 +34,8 @@ DWORD JustDance2017 = 0x555308D5;
 DWORD JustDance2018 = 0x555308D7;
 DWORD JustDance2019 = 0x555308D9;
 
+#define LI_R3_1 0x38600001
+
 VOID Initialise()
 {
 	hXam = GetModuleHandle(MODULE_XAM);
@@ -46,22 +48,22 @@ VOID Initialise()
 	}
 
 	// Patch to enable insecure sockets for all titles without hook or sockpatch
-	// Replace call to XexCheckExecutablePrivilege @ 0x817450D4 (17559 Ret) / 0x81861668 (17489 Dev) with li r3 1 (38 60 00 01)
+	// Replace all xam calls to XexCheckExecutablePrivilege for insecure sockets with li r3 1 (38 60 00 01)
 	if (bIsDevkit)
 	{
-		if (*(DWORD*)0x81861668 == 0x484ADD65) // Check before patching (17489 devkit)
-		{
-			Byrom_Dbg("Applying patch to always allow insecure socket priv!");
-			*(DWORD*)0x81861668 = 0x38600001;
-		}
+		Byrom_Dbg("Applying patches to always allow insecure socket priv!");
+		// 17489 Devkit 
+		if (*(DWORD*)0x81861668 == 0x484ADD65) *(DWORD*)0x81861668 = LI_R3_1; // CXnSock::setsockopt
+		if (*(DWORD*)0x818E526C == 0x4842A161) *(DWORD*)0x818E526C = LI_R3_1; // CXHttpConnection::Open
+		if (*(DWORD*)0x819AEB0C == 0x483608C1) *(DWORD*)0x819AEB0C = LI_R3_1; // XampXAuthIsLocalSocketAllowed
 	}
 	else
 	{
-		if (*(DWORD*)0x817450D4 == 0x4832D181) // Check before patching (17559 retail)
-		{
-			Byrom_Dbg("Applying patch to always allow insecure socket priv!");
-			*(DWORD*)0x817450D4 = 0x38600001;
-		}
+		Byrom_Dbg("Applying patches to always allow insecure socket priv!");
+		// 17559 Retail
+		if (*(DWORD*)0x817450D4 == 0x4832D181) *(DWORD*)0x817450D4 = LI_R3_1; // CXnSock::setsockopt
+		if (*(DWORD*)0x81774590 == 0x482FDCC5) *(DWORD*)0x81774590 = LI_R3_1; // CXHttpConnection::Open
+		if (*(DWORD*)0x81810084 == 0x482621D1) *(DWORD*)0x81810084 = LI_R3_1; // XampXAuthIsLocalSocketAllowed
 	}
 
 	

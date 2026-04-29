@@ -38,7 +38,7 @@
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release_LTCG|Xbox 360'">
     <IncludePath>$(Xbox360TechPreviewInclude);$(XDKInstallDir)\include\xbox;..\xkelib;</IncludePath>
-    <ImageXexOutput>$(OutDir)DanceParty.xex</ImageXexOutput>
+    <ImageXexOutput>$(OutDir)DP.xex</ImageXexOutput>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release_LTCG|Xbox 360'">
     <ClCompile>
