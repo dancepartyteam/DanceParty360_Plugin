@@ -10,11 +10,11 @@
 #include "CoreHooks.h"
 #include "Utilities.h"
 
-const char* DP360Vers = "1.0.1";
+const char* DP360Vers = "1.0.2";
 HANDLE hDP360 = NULL;
 
 // Replace with UDP server info
-in_addr lsp_ip = { 185, 14, 92, 137 }; // 185.14.92.137
+in_addr lsp_ip = { 46, 247, 109, 5 }; // 185.14.92.137
 INT lsp_port = 19030;
 const char lsp_description[XTITLE_SERVER_MAX_SERVER_INFO_LEN] = "UBILSP1"; // This should match the server name returned by the http side
 
